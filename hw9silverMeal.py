@@ -109,10 +109,10 @@ def silverMeal(demands, setup_cost, holding_cost=1):
 # From Section 9.4:  500 300 210 660 450 300, setup 300, holding 0.45
 # demands = [500, 300, 210, 660, 450, 300]
 # summary, detail = silverMeal(demands, 300, 0.45)
-# print(summary)          # [1426.5, 900, 3, 526.5]
+# print(summary)          # [1426.5, 900, 526.5, 3]
 # print(detail[0])        # [1, 0, 0, 1, 0, 1]
 # print(detail[1])        # [1010, 0, 0, 1110, 0, 300]
 # print(detail[2])        # [324.0, 0, 0, 202.5, 0, 0]
 #
 # Default holding cost of 1:
-# print(silverMeal([10, 20, 30], 100))   # ([220, 200, 2, 20], ...)
+# print(silverMeal([10, 20, 30], 100))   # ([220.0, 200.0, 20.0, 2], ...)
