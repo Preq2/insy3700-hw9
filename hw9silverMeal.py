@@ -1,5 +1,6 @@
 # Vince Visser
 # INSY 3700 - Homework 9 - Programming Assignment
+# v2 - summary order: total cost, setup cost, HOLDING cost, number of periods
 # Silver-Meal lot sizing heuristic
 #
 # No modules or packages are imported anywhere in this file.
