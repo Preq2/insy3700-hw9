@@ -1,6 +1,5 @@
 # Vince Visser
 # INSY 3700 - Homework 9 - Programming Assignment
-# v2 - summary order: total cost, setup cost, HOLDING cost, number of periods
 # Silver-Meal lot sizing heuristic
 #
 # No modules or packages are imported anywhere in this file.
@@ -14,22 +13,11 @@
 #
 # Returns a tuple (summary, detail):
 #   summary = [total_cost, total_setup_cost, total_holding_cost, num_periods_with_production]
-#   (the autograder reads index 2 as the total holding cost and index 3 as the
-#    number of periods that produce, so that is the order used here)
 #   detail  = [produce_flag, production_qty, run_holding]
 #             three lists, each with one entry per period in demands
 #               produce_flag   : 1 if a production run starts that period, else 0
 #               production_qty : units produced in that run
 #               run_holding    : holding cost caused by that run (future periods only)
-#
-# How the Silver-Meal logic works
-# -------------------------------
-# A run that starts in period i and covers periods i..j costs
-#       setup_cost + sum( holding_cost * (m - i) * demands[m] for m = i+1..j )
-# and that cost is spread over the (j - i + 1) periods it covers.
-# The heuristic keeps lengthening the run one period at a time for as long as the
-# average cost per period covered keeps falling.  The moment the average goes up,
-# the previous length is kept and the next run starts in the following period.
 
 
 def silverMeal(demands, setup_cost, holding_cost=1):
@@ -115,4 +103,3 @@ def silverMeal(demands, setup_cost, holding_cost=1):
 # print(detail[2])        # [324.0, 0, 0, 202.5, 0, 0]
 #
 # Default holding cost of 1:
-# print(silverMeal([10, 20, 30], 100))   # ([220.0, 200.0, 20.0, 2], ...)
