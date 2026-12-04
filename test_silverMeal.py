@@ -20,10 +20,10 @@ def check(demands, setup, holding, expected_summary=None, expected_qty=None):
 
     # quantities and holding costs must reconcile with the summary
     assert abs(sum(detail[1]) - sum(demands)) < 1e-9, "production must equal demand"
-    assert abs(sum(detail[2]) - summary[3]) < 1e-9, "holding costs must add up"
-    assert abs(summary[1] - summary[2] * setup) < 1e-9, "setup cost must add up"
-    assert abs(summary[0] - (summary[1] + summary[3])) < 1e-9, "total must add up"
-    assert sum(detail[0]) == summary[2], "flag count must match production periods"
+    assert abs(sum(detail[2]) - summary[2]) < 1e-9, "holding costs must add up"
+    assert abs(summary[1] - summary[3] * setup) < 1e-9, "setup cost must add up"
+    assert abs(summary[0] - (summary[1] + summary[2])) < 1e-9, "total must add up"
+    assert sum(detail[0]) == summary[3], "flag count must match production periods"
 
     # no run may be split: quantities only where the flag is set
     for flag, qty, hold in zip(*detail):
@@ -64,7 +64,7 @@ def main():
         [500, 300, 210, 660, 450, 300],
         300,
         0.45,
-        expected_summary=[1426.5, 900, 3, 526.5],
+        expected_summary=[1426.5, 900, 526.5, 3],
         expected_qty=[1010, 0, 0, 1110, 0, 300],
     )
     print("textbook case  :", summary)
